@@ -1,0 +1,85 @@
+:root {
+  --footer-bg: linear-gradient(to right, #1f2937, #0f172a);
+  --footer-text: #f8fafc;
+  --footer-accent: #38bdf8;
+  --footer-heart: #ef4444;
+  --footer-icon-size: 1.8rem;
+  --footer-hover-scale: 1.2;
+}
+
+.footer-container {
+  background: var(--footer-bg);
+  padding: 2rem 1rem;
+  color: var(--footer-text);
+  text-align: center;
+  border-top: 2px solid var(--footer-accent);
+  animation: slideUp 0.6s ease-in-out;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-icons a {
+  font-size: var(--footer-icon-size);
+  color: var(--footer-text);
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-icons a:hover {
+  color: var(--footer-accent);
+  transform: scale(var(--footer-hover-scale));
+  text-shadow: 0 0 10px var(--footer-accent);
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+.footer-text .heart {
+  color: var(--footer-heart);
+  display: inline-block;
+  animation: beat 1.3s infinite;
+}
+
+/* === Animations === */
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsive === */
+@media screen and (max-width: 600px) {
+  .footer-icons {
+    gap: 1rem;
+  }
+
+  .footer-container {
+    padding: 1.5rem 0.5rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+  }
+}

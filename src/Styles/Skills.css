@@ -1,0 +1,163 @@
+:root {
+  --bg-light: #f8fafc;
+  --bg-dark: #0f172a;
+
+  --text-light: #1e293b;
+  --text-dark: #e2e8f0;
+
+  --subtext-light: #475569;
+  --subtext-dark: #94a3b8;
+
+  --bar-bg: #cbd5e1;
+  --bar-fill: linear-gradient(90deg, #6366f1, #0ea5e9);
+}
+
+/* Dark mode override */
+body.dark-mode {
+  --bg-light: #0f172a;
+  --text-light: #e2e8f0;
+  --subtext-light: #94a3b8;
+  --bar-bg: #1e293b;
+}
+
+/* === Toggle Button === */
+.toggle-btn {
+  margin: 1rem auto;
+  padding: 0.6rem 1rem;
+  background: var(--bar-fill);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* === Skills Wrapper === */
+.skills-wrapper {
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  background: var(--bg-light);
+  transition: background 0.4s ease;
+}
+
+/* === Container === */
+.skills-container {
+  max-width: 1000px;
+  margin: auto;
+  background: var(--bg-light);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color: var(--text-light);
+  padding: 3rem 2rem;
+  animation: fadeInUp 0.8s ease-out both;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* === Title === */
+.skills-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+  position: relative;
+}
+
+.skills-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--bar-fill);
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+/* === Intro === */
+.skills-intro {
+  font-size: 1.1rem;
+  color: var(--subtext-light);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+/* === Skills List === */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* === Skill Item === */
+.skill-item {
+  width: 100%;
+}
+
+/* === Header === */
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-light);
+}
+
+/* === Bar === */
+.skill-bar {
+  width: 100%;
+  height: 14px;
+  background-color: var(--bar-bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: var(--bar-fill);
+  border-radius: 10px 0 0 10px;
+  transition: width 0.6s ease-in-out;
+}
+
+/* === Animation === */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .skills-container {
+    padding: 2rem 1rem;
+  }
+
+  .skills-title {
+    font-size: 2rem;
+  }
+
+  .skills-intro {
+    font-size: 1rem;
+  }
+
+  .skill-header {
+    font-size: 0.95rem;
+  }
+
+  .skill-bar {
+    height: 12px;
+  }
+}
